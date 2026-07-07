@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ✨</title>
+<!-- Google Fonts dyal l-khatt l-chic -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --rose-gold: #b76e79;
+        --gold-light: #e5c1cd;
+        --text-dark: #3a2e30;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fdfbfb;
+        font-family: 'Playfair Display', serif;
+        overflow: hidden;
+        color: var(--text-dark);
+    }
+
+    .container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* STEP 1: ENVELOPE CHIC */
+    .envelope-wrapper {
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.4s ease;
+    }
+    .envelope-wrapper:hover {
+        transform: scale(1.02);
+    }
+    .envelope {
+        position: relative;
+        width: 320px;
+        height: 210px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 20px 40px rgba(183, 110, 121, 0.15);
+        border: 1px solid rgba(183, 110, 121, 0.1);
+    }
+    .envelope::before {
+        content: '';
+        position: absolute;
+        top: 10px; right: 10px; bottom: 10px; left: 10px;
+        border: 1px solid var(--gold-light);
+        opacity: 0.6;
+    }
+    .wax-seal {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 55px;
+        height: 55px;
+        background: linear-gradient(135deg, #e5c1cd 0%, #b76e79 100%);
+        border-radius: 50%;
+        box-shadow: 0 6px 12px rgba(183, 110, 121, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 22px;
+    }
+    .envelope-text {
+        position: absolute;
+        bottom: 25px;
+        width: 100%;
+        text-align: center;
+        font-family: 'Great Vibes', cursive;
+        font-size: 28px;
+        color: var(--rose-gold);
+    }
+
+    /* STEP 2: VECTOR CAKE SCREEN */
+    .cake-screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        animation: fadeIn 1s ease forwards;
+    }
+    
+    /* Minimalist Vector Cake Design */
+    .cake-vector {
+        position: relative;
+        width: 180px;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        margin-top: 40px;
+    }
+    .cake-layer {
+        position: relative;
+        border-radius: 6px 6px 0 0;
+        background: #ffffff;
+        border: 2px solid var(--rose-gold);
+        box-shadow: 0 4px 10px rgba(183, 110, 121, 0.05);
+    }
+    .layer-bottom {
+        width: 160px;
+        height: 50px;
+        z-index: 1;
+    }
+    .layer-middle {
+        width: 120px;
+        height: 40px;
+        z-index: 2;
+        margin-bottom: -2px;
+    }
+    .layer-top {
+        width: 80px;
+        height: 35px;
+        z-index: 3;
+        margin-bottom: -2px;
+    }
+    /* Vector Cream Drips */
+    .cream-drip {
+        position: absolute;
+        top: 6px; left: 0; width: 100%; height: 8px;
+        background: var(--gold-light);
+        border-radius: 0 0 4px 4px;
+    }
+    .candle {
+        position: absolute;
+        top: 2px; left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 25px;
+        background: var(--rose-gold);
+        border-radius: 2px;
+        z-index: 4;
+    }
+    .flame {
+        position: absolute;
+        top: -12px; left: 50%;
+        transform: translateX(-50%);
+        width: 10px;
+        height: 14px;
+        background: #ffb347;
+        border-radius: 50% 50% 20% 20%;
+        box-shadow: 0 0 12px #ffb347;
+        animation: flicker 0.6s infinite alternate;
+    }
+    .cake-plate {
+        width: 190px;
+        height: 4px;
+        background: var(--rose-gold);
+        border-radius: 2px;
+        z-index: 0;
+    }
+
+    .wish-text {
+        font-family: 'Great Vibes', cursive;
+        font-size: 36px;
+        color: var(--rose-gold);
+        margin: 25px 0 15px 0;
+    }
+
+    /* STEP 3: ELEGANT CARD */
+    .card-screen {
+        display: none;
+        width: 320px;
+        background: #ffffff;
+        padding: 45px 30px;
+        border-radius: 16px;
+        box-shadow: 0 25px 60px rgba(183, 110, 121, 0.12);
+        text-align: center;
+        border: 1px solid rgba(183, 110, 121, 0.1);
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .card-screen h2 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 42px;
+        color: var(--rose-gold);
+        margin: 0 0 20px 0;
+        font-weight: 400;
+    }
+    .card-screen p {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #5a4b4c;
+        font-style: italic;
+    }
+
+    /* Chic Button */
+    .btn {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #e5c1cd 0%, #b76e79 100%);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(183, 110, 121, 0.25);
+        transition: 0.3s ease;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(183, 110, 121, 0.35);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes flicker { 0% { transform: translateX(-50%) scale(0.95); opacity: 0.9; } 100% { transform: translateX(-50%) scale(1.05); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- STEP 1: ENVELOPE -->
+    <div class="envelope-wrapper" id="step1" onclick="openEnvelope()">
+        <div class="envelope">
+            <div class="wax-seal">✨</div>
+            <div class="envelope-text">Pour Toi...</div>
+        </div>
+    </div>
+
+    <!-- STEP 2: VECTOR CAKE ANIMATION -->
+    <div class="cake-screen" id="step2">
+        <div class="cake-vector">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="cake-layer layer-top"><div class="cream-drip"></div></div>
+            <div class="cake-layer layer-middle"><div class="cream-drip"></div></div>
+            <div class="cake-layer layer-bottom"><div class="cream-drip"></div></div>
+            <div class="cake-plate"></div>
+        </div>
+        <div class="wish-text">Make a wish...</div>
+        <button class="btn" onclick="showCard()">Open Card</button>
+    </div>
+
+    <!-- STEP 3: FINAL CARD -->
+    <div class="card-screen" id="step3">
+        <h2>Joyeux Anniversaire</h2>
+        <p>"Joyeux anniversaire à la plus belle! 🎂 Que cette année t'apporte tout le bonheur, le succès et l'amour que tu mérites. Je t'aime fort! 💞"</p>
+    </div>
+</div>
+
+<!-- Sound Effect Background -->
+<audio id="bday-audio" loop>
+    <source src="https://assets.mixkit.co/active_storage/sfx/123/123-84.wav" type="audio/wav">
+</audio>
+
+<script>
+    function openEnvelope() {
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'flex';
+        
+        var audio = document.getElementById('bday-audio');
+        audio.play().catch(function(e) { console.log("Audio waiting for interaction"); });
+    }
+
+    function showCard() {
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step3').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
